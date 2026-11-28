@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <h1>Lullock</h1>
+    <p class="tagline">the bedtime puzzle that dims you to sleep</p>
+  </header>
+
+  <main id="stage">
+    <canvas id="board" width="720" height="720" role="img" aria-label="Three concentric rings of moon phases under a dream arc"></canvas>
+    <div id="dim" aria-hidden="true"></div>
+
+    <section id="start-screen" class="overlay">
+      <h2>Lullock</h2>
+      <p class="soft">the bedtime puzzle that dims you to sleep</p>
+      <p class="how">Turn the rings, slowly. Line the moons up along the dream arc — new, crescent, half, gibbous, full — and the room will dim itself as you go.</p>
+      <button id="begin-btn" type="button">Begin the slow puzzle</button>
+      <p class="keys">Click a ring to choose it · drag it or use the arrow keys to turn it · keys 1 2 3 choose a ring · Enter to begin</p>
+    </section>
+
+    <section id="breath-screen" class="overlay hidden">
+      <div id="breath-circle" aria-hidden="true"></div>
+      <p id="breath-text">breathe in…</p>
+      <div id="breath-dots" aria-hidden="true"></div>
+      <p class="soft small">the puzzle is done. there is nothing left to solve.</p>
+    </section>
+
+    <section id="sleep-screen" class="overlay hidden">
+      <h2>Sleep well.</h2>
+      <p class="soft">Lullock will keep the light low.</p>
+      <div class="row">
+        <button id="again-btn" type="button">Begin again</button>
+        <button id="stay-btn" type="button" class="ghost">Stay a little longer</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="hud">
+    <div id="progress-dots" aria-label="moons aligned"></div>
+    <p id="calm-line">Turn a ring. Let the moon find its place.</p>
+    <div id="controls">
+      <div class="ring-picker" role="group" aria-label="choose a ring">
+        <button type="button" data-ring="0">1 · outer</button>
+        <button type="button" data-ring="1">2 · middle</button>
+        <button type="button" data-ring="2">3 · inner</button>
+      </div>
+      <div class="turner" role="group" aria-label="turn the chosen ring">
+        <button id="turn-left" type="button" aria-label="turn left">◀</button>
+        <button id="turn-right" type="button" aria-label="turn right">▶</button>
+      </div>
+      <button id="mute-btn" type="button">sound: on</button>
+    </div>
+    <p id="hint">click a ring to choose it, drag it or press the arrow keys to turn it — no rush</p>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
